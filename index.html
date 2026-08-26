@@ -3,20 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mona IT Blog — Sistemas de Información</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Mona IT Blog — Tecnología y Sistemas de Información</title>
     <meta name="description" content="Blog sobre sistemas de información: arquitectura, bases de datos, seguridad, gestión y más.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <header class="site-header">
         <div class="container header-inner">
-            <h1 class="logo"><a href="/">Mona IT Blog</a></h1>
+            <a class="logo" href="/"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
             <nav class="main-nav" aria-label="Menú principal">
                 <ul>
-                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#" class="active">Inicio</a></li>
+                    <li><a href="#publicaciones">Publicaciones</a></li>
                     <li><a href="#categorias">Categorías</a></li>
                     <li><a href="#acerca">Acerca</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
                 </ul>
             </nav>
         </div>
@@ -24,49 +27,38 @@
 
     <main class="container">
         <section class="hero">
-            <article class="featured">
-                <img src="images/featured.jpg" alt="Portada destacada" class="featured-img">
-                <div class="featured-content">
-                    <h2><a href="post/introduccion-a-sistemas.html">Introducción a los Sistemas de Información</a></h2>
-                    <p class="meta">Por Mona · 13 agosto 2026 · Categoría: Introducción</p>
-                    <p>Visión general sobre qué son los sistemas de información, su importancia en las organizaciones y principales componentes.</p>
-                    <a class="read-more" href="post/introduccion-a-sistemas.html">Leer más</a>
-                </div>
-            </article>
+            <p class="hero-tag"><span class="prompt">~/blog</span> · sistemas de información</p>
+            <h1>Tecnología y sistemas de información, <span class="accent">sin ruido.</span></h1>
+            <p class="hero-sub">Artículos claros y al grano sobre arquitectura, bases de datos, seguridad y gestión de TI.</p>
+            <div class="hero-tags">
+                <span class="badge">#arquitectura</span>
+                <span class="badge">#bases-de-datos</span>
+                <span class="badge">#seguridad</span>
+                <span class="badge">#gestión-ti</span>
+            </div>
         </section>
 
         <div class="content-grid">
-            <section class="posts">
-                <h2>Publicaciones recientes</h2>
+            <section class="posts" id="publicaciones">
+                <div class="section-head">
+                    <h2>Publicaciones recientes</h2>
+                    <span class="count">0 publicaciones</span>
+                </div>
 
-                <article class="post">
-                    <h3><a href="post/arquitectura-empresarial.html">Arquitectura Empresarial: conceptos clave</a></h3>
-                    <p class="meta">Por Mona · 10 agosto 2026 · Arquitectura</p>
-                    <p>Resumen de patrones, frameworks y buenas prácticas para alinear TI con la estrategia del negocio.</p>
-                    <a class="read-more" href="post/arquitectura-empresarial.html">Leer más</a>
-                </article>
-
-                <article class="post">
-                    <h3><a href="post/bases-de-datos-relacionales.html">Bases de datos relacionales: diseño y normalización</a></h3>
-                    <p class="meta">Por Mona · 08 agosto 2026 · Bases de datos</p>
-                    <p>Guía práctica para modelar datos, normalizar esquemas y mejorar el rendimiento.</p>
-                    <a class="read-more" href="post/bases-de-datos-relacionales.html">Leer más</a>
-                </article>
-
-                <article class="post">
-                    <h3><a href="post/seguridad-informatica.html">Seguridad informática: buenas prácticas</a></h3>
-                    <p class="meta">Por Mona · 05 agosto 2026 · Seguridad</p>
-                    <p>Controles básicos, gestión de accesos y recomendaciones para proteger activos de información.</p>
-                    <a class="read-more" href="post/seguridad-informatica.html">Leer más</a>
-                </article>
-
+                <!-- Cuando exista contenido, sustituir este bloque .empty-state por
+                     tarjetas <article class="post">…</article> (más reciente primero). -->
+                <div class="empty-state">
+                    <p class="empty-prompt"><span class="prompt-sign">$</span> ls publicaciones/</p>
+                    <p class="empty-text">Sin publicaciones todavía.</p>
+                    <p class="empty-hint">Pronto encontrarás aquí artículos sobre arquitectura, bases de datos, seguridad y más.</p>
+                </div>
             </section>
 
             <aside class="sidebar">
                 <div class="widget">
                     <h4>Buscar</h4>
-                    <form action="#" method="get">
-                        <input type="search" name="q" placeholder="Buscar en el blog">
+                    <form action="#" method="get" role="search">
+                        <input type="search" name="q" placeholder="Buscar en el blog…">
                         <button type="submit">Buscar</button>
                     </form>
                 </div>
@@ -74,11 +66,11 @@
                 <div class="widget" id="categorias">
                     <h4>Categorías</h4>
                     <ul>
-                        <li><a href="#">Arquitectura</a></li>
-                        <li><a href="#">Bases de datos</a></li>
-                        <li><a href="#">Seguridad</a></li>
-                        <li><a href="#">Gestión TI</a></li>
-                        <li><a href="#">Herramientas</a></li>
+                        <li><a href="#publicaciones">Arquitectura</a></li>
+                        <li><a href="#publicaciones">Bases de datos</a></li>
+                        <li><a href="#publicaciones">Seguridad</a></li>
+                        <li><a href="#publicaciones">Gestión TI</a></li>
+                        <li><a href="#publicaciones">Herramientas</a></li>
                     </ul>
                 </div>
 
@@ -92,11 +84,12 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p>&copy; 2026 Mona IT Blog. Todos los derechos reservados.</p>
-            <nav class="footer-nav">
+            <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+            <nav class="footer-nav" aria-label="Menú del pie de página">
                 <ul>
                     <li><a href="#">Política de privacidad</a></li>
                     <li><a href="#">Aviso legal</a></li>
+                    <li><a href="#">RSS</a></li>
                 </ul>
             </nav>
         </div>
