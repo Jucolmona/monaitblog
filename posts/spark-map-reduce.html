@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPARK: una extensión de Map/Reduce — Mona IT Blog</title>
+    <meta name="description" content="Cómo Apache Spark extiende el modelo MapReduce con DAGs, RDDs y procesamiento en memoria para acelerar el cómputo distribuido.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-10-26">26 de octubre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>SPARK: una extensión de Map/Reduce</h1>
+                <p class="article-lead">Spark toma la idea de MapReduce (map, shuffle, reduce) y la generaliza con grafos de tareas y datos en memoria, logrando ser mucho más rápido para cargas iterativas.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/spark-map-reduce.svg" alt="Flujo Map, Shuffle y Reduce" loading="lazy">
+                <figcaption>El modelo map → shuffle → reduce, generalizado por Spark.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>El modelo MapReduce</h2>
+                <p>MapReduce divide el trabajo en dos fases: <strong>map</strong>, que transforma cada registro en pares clave-valor, y <strong>reduce</strong>, que agrega los valores por clave. Entre ambas hay un <strong>shuffle</strong> que redistribuye los datos por la red. Su limitación: cada etapa escribe los resultados intermedios en disco.</p>
+
+                <h2>Qué aporta Spark</h2>
+                <ul>
+                    <li><strong>Grafos acíclicos dirigidos (DAG):</strong> encadena muchas etapas, no solo map-reduce.</li>
+                    <li><strong>Datos en memoria:</strong> los resultados intermedios se cachean en RAM, evitando re-leer de disco.</li>
+                    <li><strong>API unificada:</strong> batch, SQL, streaming, ML y grafos en un solo motor.</li>
+                </ul>
+
+                <h2>Los RDD</h2>
+                <p>El <strong>RDD</strong> (Resilient Distributed Dataset) es la abstracción fundamental de Spark: una colección inmutable y particionada de registros que puede reconstruirse si un nodo falla (gracias al <strong>linaje</strong> de transformaciones). Sobre los RDD se definen:</p>
+                <ul>
+                    <li><strong>Transformaciones</strong> (<code>map</code>, <code>filter</code>, <code>reduceByKey</code>): son <em>perezosas</em>, solo registran qué hacer.</li>
+                    <li><strong>Acciones</strong> (<code>count</code>, <code>collect</code>, <code>save</code>): disparan la ejecución real.</li>
+                </ul>
+
+                <h2>¿Por qué es más rápido?</h2>
+                <p>Al evitar las escrituras intermedias en disco, Spark es hasta <strong>varios órdenes de magnitud más rápido</strong> que MapReduce en algoritmos iterativos como machine learning o consultas interactivas. La contrapartida es que depende más de la memoria disponible.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li>MapReduce usa <strong>map → shuffle → reduce</strong>.</li>
+                        <li>Spark generaliza con <strong>DAGs</strong> y <strong>RDDs</strong>.</li>
+                        <li>Las transformaciones son <strong>lazy</strong>; las acciones ejecutan.</li>
+                        <li>La <strong>memoria</strong> sustituye a las escrituras en disco.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#spark</span>
+                    <span class="tag">#mapreduce</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

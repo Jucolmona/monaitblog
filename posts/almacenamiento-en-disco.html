@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El almacenamiento en disco de la información — Mona IT Blog</title>
+    <meta name="description" content="Cómo se guardan los datos en disco: pistas, sectores, bloques, páginas y el coste del acceso aleatorio frente al secuencial.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-09-28">28 de septiembre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>El almacenamiento en disco de la información</h1>
+                <p class="article-lead">El rendimiento de una base de datos depende en gran medida de cómo se leen y escriben los datos en disco. Entender su estructura física es el primer paso para optimizar.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/almacenamiento-en-disco.svg" alt="Disco magnético con pistas, sectores y cabezal de lectura" loading="lazy">
+                <figcaption>Estructura de un disco: pistas, sectores y cabezal de lectura/escritura.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>La jerarquía de memoria</h2>
+                <p>Los datos viven en una jerarquía con distintas velocidades y capacidades: registros y caché (rápidos y caros), memoria principal, memoria flash y discos. La base de datos intenta mantener en memoria lo que se usa con frecuencia y persistir en disco el resto.</p>
+
+                <h2>Estructura física del disco</h2>
+                <p>Un disco magnético tradicional organiza los datos en <strong>platos</strong> giratorios divididos en <strong>pistas</strong> concéntricas, y cada pista en <strong>sectores</strong>. El <strong>cabezal</strong> debe posicionarse sobre la pista correcta (seek) y esperar a que el sector pase por debajo (latencia rotacional).</p>
+                <p>Los discos de estado sólido (SSD) eliminan las partes mecánicas, pero siguen teniendo una latencia de acceso aleatorio mayor que la lectura secuencial.</p>
+
+                <h2>Bloques y páginas</h2>
+                <p>Los SGBD no leen sectores individuales, sino <strong>bloques</strong> o <strong>páginas</strong>, que son la unidad mínima de transferencia entre disco y memoria (habitualmente 4 KB u 8 KB). Una página contiene varias tuplas, y el gestor de buffer las mantiene en caché.</p>
+
+                <h2>Secuencial vs. aleatorio</h2>
+                <ul>
+                    <li><strong>Acceso secuencial:</strong> leer páginas contiguas. Es rápido porque minimiza los movimientos del cabezal.</li>
+                    <li><strong>Acceso aleatorio:</strong> saltar entre páginas dispersas. Es lento por el coste del <em>seek</em>.</li>
+                </ul>
+                <p>Por eso el diseño físico (ordenación, índices, agrupamiento) busca convertir accesos aleatorios en secuenciales siempre que sea posible.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li>La <strong>página/bloque</strong> es la unidad de transferencia disco-memoria.</li>
+                        <li>El <strong>seek</strong> es la parte más cara del acceso aleatorio.</li>
+                        <li>La lectura <strong>secuencial</strong> es mucho más eficiente.</li>
+                        <li>El <strong>gestor de buffer</strong> cachea páginas en memoria.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#almacenamiento</span>
+                    <span class="tag">#disco</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

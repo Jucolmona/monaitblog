@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problemas en el diseño — Mona IT Blog</title>
+    <meta name="description" content="Anomalías de inserción, borrado y modificación causadas por la redundancia y cómo la normalización las resuelve.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-09-21">21 de septiembre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>5 min de lectura</span>
+                </div>
+                <h1>Problemas en el diseño</h1>
+                <p class="article-lead">Un mal diseño de tablas genera redundancia y, con ella, anomalías al insertar, borrar o modificar datos. La normalización es la respuesta sistemática a estos problemas.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/problemas-en-el-diseno.svg" alt="Triángulo de advertencia sobre anomalías en el diseño" loading="lazy">
+                <figcaption>La redundancia es la raíz de las anomalías de inserción, borrado y modificación.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>La raíz del problema: redundancia</h2>
+                <p>Cuando un mismo dato se repite en varias filas, el esquema se vuelve frágil. Cualquier cambio exige actualizar todas las copias, y un olvido deja la base en un estado inconsistente. Este fenómeno se manifiesta en tres tipos de anomalías.</p>
+
+                <h2>Anomalía de inserción</h2>
+                <p>No se puede insertar un dato sin insertar otro con el que no tiene relación directa. Ejemplo: en una tabla única <code>pedidos(clientes, ...)</code>, no es posible dar de alta un cliente nuevo si todavía no ha hecho ningún pedido, porque la clave incluye el pedido.</p>
+
+                <h2>Anomalía de borrado</h2>
+                <p>Al eliminar una fila se pierde información valiosa que no debería desaparecer. Si borramos el último pedido de un cliente, podríamos borrar también todos sus datos de contacto que vivían en la misma fila.</p>
+
+                <h2>Anomalía de modificación</h2>
+                <p>Cambiar un dato obliga a modificarlo en muchas filas. Si la dirección de un proveedor está repetida en cientos de registros, hay que actualizarlos todos; si se olvida uno, la base queda inconsistente.</p>
+
+                <h2>La solución: normalizar</h2>
+                <p>La <strong>normalización</strong> descompone las tablas en estructuras más pequeñas y sin redundancia, guiándose por las dependencias funcionales. El objetivo es que cada hecho se almacene en un único lugar. Así se eliminan las anomalías y se preserva la integridad de los datos.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li>La <strong>redundancia</strong> es la causa de los problemas.</li>
+                        <li>Existen anomalías de <strong>inserción</strong>, <strong>borrado</strong> y <strong>modificación</strong>.</li>
+                        <li>La <strong>normalización</strong> descompone tablas para eliminar la redundancia.</li>
+                        <li>Un buen diseño facilita la <strong>integridad</strong> de los datos.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#diseño</span>
+                    <span class="tag">#anomalías</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

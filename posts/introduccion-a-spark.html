@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a SPARK — Mona IT Blog</title>
+    <meta name="description" content="Arquitectura de Apache Spark: driver, cluster manager y ejecutores, y los lenguajes para programar con él.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-10-29">29 de octubre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>Introducción a SPARK</h1>
+                <p class="article-lead">Apache Spark es un motor unificado de cómputo distribuido. Entender su arquitectura —driver, cluster manager y ejecutores— es clave para escribir programas eficientes.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/introduccion-a-spark.svg" alt="Arquitectura de clúster Spark con driver y ejecutores" loading="lazy">
+                <figcaption>El driver coordina el trabajo; los ejecutores ejecutan las tareas.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>Arquitectura de un clúster Spark</h2>
+                <ul>
+                    <li><strong>Driver:</strong> es el proceso principal. Contiene el <code>SparkContext</code>, convierte el programa en un <strong>DAG</strong> de etapas y lo planifica.</li>
+                    <li><strong>Cluster manager:</strong> asigna recursos. Puede ser el gestor nativo de Spark, YARN, Kubernetes o Mesos.</li>
+                    <li><strong>Ejecutores:</strong> procesos en los nodos que ejecutan las <strong>tareas</strong> y guardan los datos en memoria o disco.</li>
+                </ul>
+
+                <h2>Cómo se ejecuta un programa</h2>
+                <p>El driver divide la aplicación en <strong>jobs</strong> (por cada acción), cada job en <strong>etapas</strong> (delimitadas por los shuffles) y cada etapa en <strong>tareas</strong> (una por partición). Este desglose permite paralelizar y tolerar fallos re-ejecutando solo las tareas perdidas.</p>
+
+                <h2>Lenguajes y APIs</h2>
+                <p>Spark se puede programar en <strong>Scala</strong>, <strong>Java</strong>, <strong>Python</strong> (PySpark), <strong>SQL</strong> y <strong>R</strong>. Un mismo motor ofrece varias abstracciones de más bajo a más alto nivel:</p>
+                <ul>
+                    <li><strong>RDD:</strong> bajo nivel, colecciones distribuidas.</li>
+                    <li><strong>DataFrame/Dataset:</strong> nivel alto, con esquema y optimizador.</li>
+                    <li><strong>Spark SQL:</strong> consultas declarativas.</li>
+                    <li><strong>Structured Streaming, MLlib, GraphX:</strong> dominios específicos.</li>
+                </ul>
+
+                <h2>Un programa mínimo en PySpark</h2>
+                <pre><code>from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.appName("demo").getOrCreate()
+
+df = spark.read.csv("datos.csv", header=True)
+df.filter(df["importe"] &gt; 100).show()</code></pre>
+                <p>La <code>SparkSession</code> es el punto de entrada moderno que unifica todas las funcionalidades.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li><strong>Driver</strong> planifica; <strong>ejecutores</strong> ejecutan.</li>
+                        <li>Un programa se descompone en <strong>jobs → etapas → tareas</strong>.</li>
+                        <li>Abstracciones: <strong>RDD</strong> (bajo) y <strong>DataFrame</strong> (alto).</li>
+                        <li>La <strong>SparkSession</strong> es el punto de entrada.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#spark</span>
+                    <span class="tag">#pyspark</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

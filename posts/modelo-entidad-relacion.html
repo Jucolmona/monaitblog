@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El modelo Entidad/Relación — Mona IT Blog</title>
+    <meta name="description" content="Entidades, atributos, relaciones y cardinalidades en el modelo Entidad/Relación para el diseño conceptual.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-09-24">24 de septiembre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>El modelo Entidad/Relación</h1>
+                <p class="article-lead">El modelo Entidad/Relación (E/R) es la herramienta estándar del diseño conceptual: representa el mundo del negocio con entidades, atributos y relaciones, antes de pensar en tablas.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/modelo-entidad-relacion.svg" alt="Diagrama entidad relación con entidades, relación y cardinalidades" loading="lazy">
+                <figcaption>Diagrama E/R con dos entidades, una relación y cardinalidad N:1.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>Entidades y atributos</h2>
+                <p>Una <strong>entidad</strong> es un objeto del mundo real con existencia propia, como un empleado o un departamento. Se representa como un rectángulo. Sus <strong>atributos</strong> son las propiedades que lo describen (nombre, DNI, fecha de alta) y se dibujan como elipses conectadas a la entidad.</p>
+                <p>Los atributos pueden ser simples o compuestos, mono o multivaluados. El <strong>identificador</strong> (o clave) es el atributo o conjunto de atributos que distingue de forma única cada instancia de la entidad.</p>
+
+                <h2>Relaciones</h2>
+                <p>Una <strong>relación</strong> (o interrelación) es una asociación entre dos o más entidades. Se representa con un rombo y un nombre verbal, como <code>trabaja_en</code>. Las relaciones también pueden tener atributos propios, como la fecha de incorporación.</p>
+
+                <h2>Cardinalidades</h2>
+                <p>La <strong>cardinalidad</strong> indica cuántas instancias de una entidad pueden asociarse con otra. Los casos básicos son:</p>
+                <ul>
+                    <li><strong>1:1</strong> — una a una (persona ↔ pasaporte).</li>
+                    <li><strong>1:N</strong> — una a muchas (departamento ↔ empleados).</li>
+                    <li><strong>M:N</strong> — muchas a muchas (estudiante ↔ asignatura).</li>
+                </ul>
+                <p>Las relaciones M:N requieren una <strong>tabla intermedia</strong> al pasar al modelo relacional, mientras que las 1:N se resuelven con una clave foránea.</p>
+
+                <h2>Del E/R al relacional</h2>
+                <p>La transformación es sistemática: cada entidad se convierte en una tabla, cada atributo en una columna, cada relación 1:N en una clave foránea y cada relación M:N en una tabla propia. Este puente entre el diseño conceptual y el lógico es clave para un esquema correcto.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li><strong>Entidades</strong> (rectángulo), <strong>relaciones</strong> (rombo), <strong>atributos</strong> (elipse).</li>
+                        <li>La <strong>cardinalidad</strong> describe 1:1, 1:N o M:N.</li>
+                        <li>Las M:N exigen una <strong>tabla intermedia</strong>.</li>
+                        <li>El E/R es la base del <strong>diseño conceptual</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#modelo-er</span>
+                    <span class="tag">#diseño</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

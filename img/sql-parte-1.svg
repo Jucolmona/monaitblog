@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Ventana de terminal ejecutando una consulta SELECT">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">SQL — PARTE 1</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">DML · DDL · DCL · consultas básicas</text>
+
+  <rect x="90" y="100" width="620" height="260" rx="10" fill="#0a0d12" stroke="#30363d"/>
+  <g>
+    <circle cx="120" cy="124" r="6" fill="#ff5f56"/>
+    <circle cx="142" cy="124" r="6" fill="#ffbd2e"/>
+    <circle cx="164" cy="124" r="6" fill="#27c93f"/>
+    <text x="196" y="130" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">consola.sql</text>
+  </g>
+
+  <text x="120" y="176" font-family="'JetBrains Mono', monospace" font-size="16" fill="#3fb950">sql&gt;</text>
+  <text x="184" y="176" font-family="'JetBrains Mono', monospace" font-size="16" fill="#e6edf3">SELECT nombre, ciudad</text>
+  <text x="120" y="206" font-family="'JetBrains Mono', monospace" font-size="16" fill="#e6edf3">FROM clientes</text>
+  <text x="120" y="236" font-family="'JetBrains Mono', monospace" font-size="16" fill="#e6edf3">WHERE ciudad = 'Madrid'</text>
+  <text x="120" y="266" font-family="'JetBrains Mono', monospace" font-size="16" fill="#e6edf3">ORDER BY nombre;</text>
+
+  <line x1="120" y1="288" x2="680" y2="288" stroke="#30363d"/>
+  <text x="120" y="316" font-family="'JetBrains Mono', monospace" font-size="15" fill="#58a6ff">nombre        ciudad</text>
+  <text x="120" y="344" font-family="'JetBrains Mono', monospace" font-size="15" fill="#e6edf3">Ana Gómez     Madrid</text>
+
+  <text x="400" y="400" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">SELECT · FROM · WHERE · ORDER BY</text>
+</svg>

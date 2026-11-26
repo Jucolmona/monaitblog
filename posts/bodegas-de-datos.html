@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las bodegas de datos — Mona IT Blog</title>
+    <meta name="description" content="Qué es un data warehouse, el proceso ETL, los esquemas estrella y el análisis OLAP frente al OLTP.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-10-15">15 de octubre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>Las bodegas de datos</h1>
+                <p class="article-lead">Una bodega de datos (data warehouse) concentra información histórica de múltiples fuentes para el análisis y la toma de decisiones, separada de los sistemas operacionales.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/bodegas-de-datos.svg" alt="Bodega de datos con ETL y cubos OLAP" loading="lazy">
+                <figcaption>Flujo típico: fuentes → ETL → almacén → análisis OLAP.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>OLTP vs. OLAP</h2>
+                <p>Los sistemas <strong>OLTP</strong> gestionan el día a día (ventas, reservas) y están optimizados para muchas transacciones cortas. Los sistemas <strong>OLAP</strong> responden consultas analíticas complejas sobre grandes volúmenes históricos. Mezclar ambos en la misma base degrada el rendimiento; por eso se separan.</p>
+
+                <h2>Características del data warehouse</h2>
+                <p>Según la definición clásica de Inmon, un almacén de datos es <strong>orientado a temas</strong>, <strong>integrado</strong>, <strong>variable en el tiempo</strong> y <strong>no volátil</strong>: se lee mucho y se escribe poco, y conserva el histórico.</p>
+
+                <h2>El proceso ETL</h2>
+                <p>Los datos llegan al almacén mediante el proceso <strong>ETL</strong>:</p>
+                <ul>
+                    <li><strong>Extract:</strong> leer datos de las fuentes (ERP, CRM, logs).</li>
+                    <li><strong>Transform:</strong> limpiar, normalizar, integrar y dar formato.</li>
+                    <li><strong>Load:</strong> cargar en el almacén.</li>
+                </ul>
+
+                <h2>El esquema estrella</h2>
+                <p>El modelo más usado en el diseño dimensional es el <strong>esquema estrella</strong>: una <strong>tabla de hechos</strong> central con las medidas (importes, cantidades) rodeada de <strong>tablas de dimensiones</strong> (tiempo, producto, cliente, tienda). Es simple, denormalizado y muy eficiente para consultas analíticas.</p>
+
+                <h2>OLAP y cubos</h2>
+                <p>Sobre el almacén se construyen <strong>cubos OLAP</strong> que permiten analizar medidas a lo largo de varias dimensiones y operaciones como <em>roll-up</em>, <em>drill-down</em>, <em>slice</em> y <em>dice</em>. Facilitan responder preguntas del tipo "ventas por región y trimestre".</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li><strong>OLTP</strong> opera; <strong>OLAP</strong> analiza.</li>
+                        <li>El almacén es <strong>integrado y no volátil</strong>.</li>
+                        <li><strong>ETL</strong>: extraer, transformar y cargar.</li>
+                        <li>El <strong>esquema estrella</strong> organiza hechos y dimensiones.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#data-warehouse</span>
+                    <span class="tag">#olap</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

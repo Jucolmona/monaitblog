@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimización por costos de una consulta SQL — Mona IT Blog</title>
+    <meta name="description" content="Cómo el optimizador estima el coste de cada plan de ejecución usando estadísticas y un modelo de costes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-10-12">12 de octubre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>7 min de lectura</span>
+                </div>
+                <h1>Optimización por costos de una consulta SQL</h1>
+                <p class="article-lead">El optimizador basado en costes evalúa varios planes candidatos, estima el trabajo de cada uno y elige el más barato. Todo depende de la calidad de sus estadísticas.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/optimizacion-por-costos.svg" alt="Comparación de costos entre planes de ejecución" loading="lazy">
+                <figcaption>El optimizador compara el coste estimado de cada plan y elige el menor.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>Del álgebra a los costes</h2>
+                <p>La optimización algebraica produce planes equivalentes. La <strong>optimización por costes</strong> da el siguiente paso: asignar a cada plan un número que estime su trabajo y quedarse con el mínimo. Es lo que hacen los optimizadores de PostgreSQL, Oracle, SQL Server o MySQL.</p>
+
+                <h2>Estadísticas del catálogo</h2>
+                <p>Para estimar, el optimizador consulta las estadísticas que mantiene el sistema sobre cada tabla e índice:</p>
+                <ul>
+                    <li>Número de filas (cardinalidad).</li>
+                    <li>Número de páginas o bloques.</li>
+                    <li>Distribución de valores por columna (histogramas).</li>
+                    <li>Número de valores distintos (selectividad).</li>
+                </ul>
+                <p>La <strong>selectividad</strong> de un predicado indica qué fracción de filas lo cumple; es clave para estimar el tamaño de los resultados intermedios.</p>
+
+                <h2>El modelo de costes</h2>
+                <p>El coste suele medirse en unidades de <strong>entrada/salida (I/O)</strong> y de <strong>CPU</strong>. Para cada operador (scan, index scan, join, sort) existe una fórmula que combina el tamaño de las entradas con los parámetros del hardware. El coste total de un plan es la suma del coste de sus operadores.</p>
+
+                <h2>Estrategias de join</h2>
+                <p>El optimizador elige entre distintas formas de ejecutar un join según las estimaciones:</p>
+                <ul>
+                    <li><strong>Nested loop:</strong> bueno cuando una entrada es pequeña y hay índice.</li>
+                    <li><strong>Hash join:</strong> bueno para tablas grandes sin índice.</li>
+                    <li><strong>Merge join:</strong> bueno cuando ambas entradas vienen ordenadas.</li>
+                </ul>
+
+                <h2>Mantener las estadísticas al día</h2>
+                <p>Unas estadísticas desactualizadas llevan a planes malos. Por eso los SGBD ofrecen comandos para recalcularlas, como <code>ANALYZE</code> o <code>UPDATE STATISTICS</code>. Un buen hábito operativo es actualizarlas tras cargas masivas de datos.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li>El optimizador <strong>estima</strong> el coste de cada plan.</li>
+                        <li>Usa <strong>estadísticas</strong> e <strong>histogramas</strong> del catálogo.</li>
+                        <li>La <strong>selectividad</strong> mide la fracción de filas filtradas.</li>
+                        <li>Estadísticas obsoletas → <strong>planes subóptimos</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#optimización</span>
+                    <span class="tag">#sql</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

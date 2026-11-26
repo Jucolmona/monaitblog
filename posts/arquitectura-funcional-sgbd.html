@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura funcional de un SGBD — Mona IT Blog</title>
+    <meta name="description" content="Componentes y capas de un sistema gestor de bases de datos: analizador, optimizador, motor de ejecución y gestor de almacenamiento.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-09-10">10 de septiembre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>Arquitectura funcional de un SGBD</h1>
+                <p class="article-lead">Un SGBD (Sistema Gestor de Bases de Datos) organiza su trabajo en capas y módulos que reciben la consulta, la transforman en un plan y la ejecutan sobre el almacenamiento.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/arquitectura-funcional-sgbd.svg" alt="Capas funcionales de un SGBD" loading="lazy">
+                <figcaption>El flujo típico de una consulta a través de los módulos del SGBD.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>¿Qué hace un SGBD?</h2>
+                <p>El SGBD es el software que media entre los usuarios y los datos físicos. Garantiza la <strong>independencia de datos</strong>: los programas no dependen de cómo estén almacenados los datos físicamente. Para lograrlo, se estructura en niveles y componentes especializados.</p>
+
+                <h2>Componentes principales</h2>
+                <ul>
+                    <li><strong>Analizador (parser):</strong> comprueba la sintaxis y semántica de la consulta y la convierte en un árbol de análisis interno.</li>
+                    <li><strong>Optimizador:</strong> reescribe la consulta y elige el plan de ejecución más eficiente usando estadísticas del catálogo.</li>
+                    <li><strong>Motor de ejecución:</strong> ejecuta el plan físico mediante operadores (scan, join, sort, aggregate).</li>
+                    <li><strong>Gestor de almacenamiento y buffer:</strong> administra las páginas en disco y su caché en memoria.</li>
+                    <li><strong>Gestor de transacciones y concurrencia:</strong> asegura las propiedades ACID y el aislamiento entre sesiones.</li>
+                </ul>
+
+                <h2>El catálogo de metadatos</h2>
+                <p>El <strong>catálogo</strong> (o diccionario de datos) almacena los metadatos: definiciones de tablas, columnas, índices, restricciones, vistas y permisos. El optimizador lo consulta constantemente para conocer los tamaños y la distribución de los datos y así estimar costos.</p>
+
+                <h2>Arquitectura ANSI/SPARC de tres niveles</h2>
+                <p>Un modelo clásico separa tres vistas de los datos:</p>
+                <ul>
+                    <li><strong>Nivel externo:</strong> las vistas que ve cada usuario o aplicación.</li>
+                    <li><strong>Nivel conceptual:</strong> el esquema lógico global de la organización.</li>
+                    <li><strong>Nivel interno:</strong> la representación física en disco.</li>
+                </ul>
+                <p>Esta separación es la que permite cambiar el almacenamiento físico sin tocar las aplicaciones, y viceversa.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li>El SGBD organiza su trabajo en <strong>capas funcionales</strong>.</li>
+                        <li>El <strong>optimizador</strong> elige el mejor plan de ejecución.</li>
+                        <li>El <strong>catálogo</strong> guarda los metadatos del esquema.</li>
+                        <li>La <strong>independencia de datos</strong> separa lo lógico de lo físico.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#arquitectura</span>
+                    <span class="tag">#sgbd</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

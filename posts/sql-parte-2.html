@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El SQL — Parte 2 — Mona IT Blog</title>
+    <meta name="description" content="Segunda parte de SQL: joins, agrupación con GROUP BY y HAVING, subconsultas y funciones de agregación.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-09-07">7 de septiembre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>8 min de lectura</span>
+                </div>
+                <h1>El SQL — Parte 2</h1>
+                <p class="article-lead">Combinar tablas con JOIN, resumir datos con GROUP BY, filtrar grupos con HAVING y anidar consultas son las herramientas que convierten a SQL en un lenguaje realmente potente.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/sql-parte-2.svg" alt="Dos tablas unidas con JOIN y agregación GROUP BY" loading="lazy">
+                <figcaption>Un <code>JOIN</code> combina filas de varias tablas y <code>GROUP BY</code> las resume.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>Combinar tablas con JOIN</h2>
+                <p>El <code>JOIN</code> permite relacionar tablas a partir de una condición, normalmente la igualdad entre una clave foránea y su clave primaria. Los tipos más comunes son:</p>
+                <ul>
+                    <li><strong>INNER JOIN:</strong> solo las filas que coinciden en ambas tablas.</li>
+                    <li><strong>LEFT JOIN:</strong> todas las filas de la izquierda, más las coincidencias de la derecha.</li>
+                    <li><strong>RIGHT JOIN:</strong> lo contrario del anterior.</li>
+                    <li><strong>FULL OUTER JOIN:</strong> todas las filas de ambas tablas.</li>
+                </ul>
+                <pre><code>SELECT c.nombre, p.total
+FROM clientes c
+INNER JOIN pedidos p ON c.id_cliente = p.id_cliente;</code></pre>
+
+                <h2>Agrupación y funciones de agregado</h2>
+                <p>Las funciones <code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code> y <code>MAX</code> resumen conjuntos de filas. Cuando se combinan con <code>GROUP BY</code>, el resultado se agrupa por los valores de una o varias columnas.</p>
+                <pre><code>SELECT ciudad, COUNT(*) AS num_clientes
+FROM clientes
+GROUP BY ciudad;</code></pre>
+                <p>La cláusula <code>HAVING</code> filtra <em>grupos</em> (a diferencia de <code>WHERE</code>, que filtra filas antes de agrupar):</p>
+                <pre><code>SELECT ciudad, COUNT(*) AS num_clientes
+FROM clientes
+GROUP BY ciudad
+HAVING COUNT(*) &gt; 5;</code></pre>
+
+                <h2>Subconsultas</h2>
+                <p>Una subconsulta es un <code>SELECT</code> anidado dentro de otra sentencia. Puede aparecer en <code>WHERE</code>, <code>FROM</code> o <code>SELECT</code>, y devolver un valor escalar, una lista o una tabla.</p>
+                <pre><code>SELECT nombre
+FROM clientes
+WHERE ciudad = (SELECT ciudad
+                FROM clientes
+                WHERE nombre = 'Ana Gómez');</code></pre>
+
+                <h2>Orden de ejecución lógico</h2>
+                <p>Aunque escribimos la consulta en un orden, el motor la evalúa en este orden conceptual: <code>FROM</code> → <code>JOIN</code> → <code>WHERE</code> → <code>GROUP BY</code> → <code>HAVING</code> → <code>SELECT</code> → <code>ORDER BY</code>. Entenderlo ayuda a evitar errores comunes, como usar alias en <code>WHERE</code>.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li><code>JOIN</code> relaciona tablas mediante una condición de igualdad.</li>
+                        <li><code>GROUP BY</code> resume datos; <code>HAVING</code> filtra grupos.</li>
+                        <li>Las <strong>subconsultas</strong> anidan consultas dentro de otras.</li>
+                        <li>El orden lógico de evaluación no coincide con el de escritura.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#sql</span>
+                    <span class="tag">#joins</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="DataFrame distribuido con columnas tipadas">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">DATAFRAMES Y DATOS ESTRUCTURADOS</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">Tabla distribuida con esquema y tipos</text>
+
+  <!-- Cabecera -->
+  <g font-family="'JetBrains Mono', monospace" font-size="14">
+    <rect x="80" y="110" width="160" height="40" fill="#171d26" stroke="#58a6ff"/>
+    <text x="160" y="135" text-anchor="middle" fill="#58a6ff">id (int)</text>
+    <rect x="240" y="110" width="240" height="40" fill="#171d26" stroke="#58a6ff"/>
+    <text x="360" y="135" text-anchor="middle" fill="#58a6ff">nombre (string)</text>
+    <rect x="480" y="110" width="240" height="40" fill="#171d26" stroke="#58a6ff"/>
+    <text x="600" y="135" text-anchor="middle" fill="#58a6ff">ventas (double)</text>
+  </g>
+
+  <g font-family="'JetBrains Mono', monospace" font-size="13">
+    <rect x="80" y="150" width="160" height="36" fill="#0a0d12" stroke="#30363d"/>
+    <text x="160" y="173" text-anchor="middle" fill="#e6edf3">1</text>
+    <rect x="240" y="150" width="240" height="36" fill="#0a0d12" stroke="#30363d"/>
+    <text x="360" y="173" text-anchor="middle" fill="#e6edf3">Ana</text>
+    <rect x="480" y="150" width="240" height="36" fill="#0a0d12" stroke="#30363d"/>
+    <text x="600" y="173" text-anchor="middle" fill="#e6edf3">1200.50</text>
+
+    <rect x="80" y="186" width="160" height="36" fill="#0a0d12" stroke="#30363d"/>
+    <text x="160" y="209" text-anchor="middle" fill="#e6edf3">2</text>
+    <rect x="240" y="186" width="240" height="36" fill="#0a0d12" stroke="#30363d"/>
+    <text x="360" y="209" text-anchor="middle" fill="#e6edf3">Luis</text>
+    <rect x="480" y="186" width="240" height="36" fill="#0a0d12" stroke="#30363d"/>
+    <text x="600" y="209" text-anchor="middle" fill="#e6edf3">980.00</text>
+
+    <rect x="80" y="222" width="160" height="36" fill="#0a0d12" stroke="#30363d"/>
+    <text x="160" y="245" text-anchor="middle" fill="#e6edf3">3</text>
+    <rect x="240" y="222" width="240" height="36" fill="#0a0d12" stroke="#30363d"/>
+    <text x="360" y="245" text-anchor="middle" fill="#e6edf3">Mía</text>
+    <rect x="480" y="222" width="240" height="36" fill="#0a0d12" stroke="#30363d"/>
+    <text x="600" y="245" text-anchor="middle" fill="#e6edf3">1450.75</text>
+  </g>
+
+  <!-- Particiones -->
+  <g stroke="#3fb950" stroke-dasharray="4 4" fill="none">
+    <rect x="80" y="150" width="640" height="54"/>
+    <rect x="80" y="204" width="640" height="54"/>
+  </g>
+  <text x="80" y="300" font-family="'JetBrains Mono', monospace" font-size="12" fill="#3fb950">partición 1</text>
+  <text x="80" y="320" font-family="'JetBrains Mono', monospace" font-size="12" fill="#3fb950">partición 2</text>
+
+  <text x="420" y="362" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">df.filter(...).groupBy(...).agg(...)</text>
+  <text x="420" y="388" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">Catalizador: árbol lógico → plan físico optimizado</text>
+</svg>

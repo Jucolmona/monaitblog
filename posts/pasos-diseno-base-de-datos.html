@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasos para el diseño de una B. de D. — Mona IT Blog</title>
+    <meta name="description" content="Las fases del diseño de una base de datos: requisitos, diseño conceptual, lógico y físico.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-09-14">14 de septiembre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>Pasos para el diseño de una B. de D.</h1>
+                <p class="article-lead">Diseñar bien una base de datos es un proceso por fases que va de los requisitos del negocio hasta el esquema físico. Saltarse una fase suele costar caro más adelante.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/pasos-diseno-base-de-datos.svg" alt="Fases del diseño de una base de datos" loading="lazy">
+                <figcaption>Las cuatro fases clásicas del diseño de una base de datos.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>1. Análisis de requisitos</h2>
+                <p>Todo comienza entendiendo <em>qué</em> información necesita la organización y <em>cómo</em> se va a usar. Se recogen los datos, las reglas de negocio y las consultas más frecuentes. El resultado es una especificación de requisitos que servirá de contrato para el resto del proceso.</p>
+
+                <h2>2. Diseño conceptual</h2>
+                <p>Se construye un modelo independiente de cualquier SGBD, normalmente con el <strong>modelo Entidad/Relación</strong>. Aquí se identifican entidades, atributos y relaciones, junto con sus cardinalidades. Es una etapa de comunicación con el negocio, no técnica.</p>
+
+                <h2>3. Diseño lógico</h2>
+                <p>El modelo conceptual se transforma en un <strong>esquema relacional</strong>: cada entidad se convierte en una tabla y cada relación en una clave foránea o una tabla intermedia. Aquí se aplica la <strong>normalización</strong> para eliminar redundancias y anomalías.</p>
+
+                <h2>4. Diseño físico</h2>
+                <p>El esquema lógico se adapta al SGBD concreto: se eligen los tipos de datos, los índices, la organización de archivos y las estrategias de particionado. Es la fase que más impacta en el rendimiento.</p>
+
+                <h2>¿Por qué en este orden?</h2>
+                <p>Cada fase añade un nivel de detalle y abstrae el anterior. Diseñar primero el modelo conceptual permite discutir con los usuarios sin entrar en tecnicismos; el diseño físico solo tiene sentido una vez que el esquema lógico es correcto.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li><strong>Requisitos</strong> → <strong>conceptual</strong> → <strong>lógico</strong> → <strong>físico</strong>.</li>
+                        <li>El modelo conceptual usa el <strong>modelo E/R</strong>.</li>
+                        <li>El diseño lógico produce el <strong>esquema relacional</strong> y normaliza.</li>
+                        <li>El diseño físico define <strong>índices y almacenamiento</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#diseño</span>
+                    <span class="tag">#metodología</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

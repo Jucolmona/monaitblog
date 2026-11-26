@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevas tendencias de las B. de D. — Mona IT Blog</title>
+    <meta name="description" content="Tendencias 2026 en bases de datos: serverless, separación cómputo/almacenamiento, HTAP, bases vectoriales, lakehouse y bases de datos nativas de IA.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-11-07">7 de noviembre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>7 min de lectura</span>
+                </div>
+                <h1>Nuevas tendencias de las B. de D.</h1>
+                <p class="article-lead">La base de datos está dejando de ser un simple almacén para convertirse en una plataforma de datos e IA. Repasamos las tendencias que marcan 2026.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/nuevas-tendencias-bases-de-datos.svg" alt="Tendencias de bases de datos con flechas ascendentes" loading="lazy">
+                <figcaption>Nube, IA y datos no estructurados impulsan la evolución de las bases de datos.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>Serverless y separación cómputo/almacenamiento</h2>
+                <p>Las bases de datos <strong>serverless</strong> escalan automáticamente y facturan por uso real, llegando incluso a "escalar a cero" cuando no hay carga. La clave es la <strong>separación entre cómputo y almacenamiento</strong>: ambos escalan de forma independiente, abaratando el coste y simplificando la operación.</p>
+
+                <h2>HTAP y lakehouse</h2>
+                <p>La frontera entre lo transaccional y lo analítico se difumina. <strong>HTAP</strong> (procesamiento transaccional y analítico híbrido) permite ambos tipos de carga sobre el mismo sistema. El <strong>lakehouse</strong> combina la flexibilidad de un data lake con las garantías de un data warehouse, usando formatos abiertos como Delta Lake o Iceberg.</p>
+
+                <h2>Bases de datos vectoriales y la IA</h2>
+                <p>La explosión de la IA generativa popularizó las <strong>bases vectoriales</strong> (Qdrant, Milvus, Pinecone) y extensiones como <strong>pgvector</strong> en PostgreSQL, que permiten búsqueda por similitud para RAG (generación aumentada por recuperación). Cada vez más, la búsqueda vectorial se integra dentro de los motores relacionales.</p>
+
+                <h2>Bases de datos nativas de IA</h2>
+                <p>Aparece el concepto de <strong>AI-native database</strong>: el motor incorpora capacidades de IA en su núcleo (vectores, inferencia, <code>NL2SQL</code>) en lugar de conectarse a servicios externos. También surgen los <strong>agentes de base de datos</strong> que automatizan tareas de administración.</p>
+
+                <h2>Multimodelo y especialización</h2>
+                <p>Junto a los relacionales, se consolidan bases <strong>multimodelo</strong> (documento, grafo, clave-valor en un solo motor) y especializadas: <strong>grafos</strong>, <strong>series temporales</strong>, <strong>geoespaciales</strong>. La elección ya no es "qué base de datos", sino "qué arquitectura de datos para cada carga de trabajo".</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li><strong>Serverless</strong> y separación cómputo/almacenamiento.</li>
+                        <li><strong>HTAP</strong> y <strong>lakehouse</strong> unifican lo transaccional y analítico.</li>
+                        <li><strong>Vectoriales</strong> y <strong>AI-native</strong> impulsan la IA.</li>
+                        <li>Conviven motores <strong>multimodelo</strong> y <strong>especializados</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#tendencias</span>
+                    <span class="tag">#ia</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

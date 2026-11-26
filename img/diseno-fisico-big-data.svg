@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Clúster distribuido de nodos para Big Data">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">DISEÑO FÍSICO Y BIG DATA</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">Clúster distribuido · replicación · particionado</text>
+
+  <g font-family="'JetBrains Mono', monospace" text-anchor="middle">
+    <rect x="180" y="120" width="120" height="120" rx="10" fill="#171d26" stroke="#58a6ff"/>
+    <text x="240" y="175" font-size="12" fill="#e6edf3">nodo</text>
+    <text x="240" y="195" font-size="12" fill="#e6edf3">datos</text>
+    <text x="240" y="215" font-size="12" fill="#7d8590">A</text>
+
+    <rect x="340" y="120" width="120" height="120" rx="10" fill="#171d26" stroke="#58a6ff"/>
+    <text x="400" y="175" font-size="12" fill="#e6edf3">nodo</text>
+    <text x="400" y="195" font-size="12" fill="#e6edf3">datos</text>
+    <text x="400" y="215" font-size="12" fill="#7d8590">B</text>
+
+    <rect x="500" y="120" width="120" height="120" rx="10" fill="#171d26" stroke="#58a6ff"/>
+    <text x="560" y="175" font-size="12" fill="#e6edf3">nodo</text>
+    <text x="560" y="195" font-size="12" fill="#e6edf3">datos</text>
+    <text x="560" y="215" font-size="12" fill="#7d8590">C</text>
+  </g>
+
+  <!-- Replicación -->
+  <g stroke="#3fb950" stroke-width="1.5">
+    <line x1="300" y1="180" x2="340" y2="180"/>
+    <line x1="460" y1="180" x2="500" y2="180"/>
+  </g>
+  <text x="400" y="172" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" fill="#3fb950">réplica</text>
+
+  <text x="280" y="290" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#e6edf3">partición</text>
+  <text x="280" y="314" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">por hash/por rango</text>
+  <text x="520" y="290" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#e6edf3">localidad de datos</text>
+  <text x="520" y="314" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">mover cómputo, no datos</text>
+
+  <text x="400" y="378" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Escalar horizontalmente: más nodos en lugar de una máquina mayor</text>
+</svg>

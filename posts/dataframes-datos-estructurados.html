@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataFrames y los datos estructurados — Mona IT Blog</title>
+    <meta name="description" content="Los DataFrames de Spark: tablas distribuidas con esquema, el optimizador Catalyst y las operaciones sobre datos estructurados.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-11-02">2 de noviembre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>DataFrames y los datos estructurados</h1>
+                <p class="article-lead">El DataFrame es la abstracción central para trabajar con datos estructurados en Spark: una tabla distribuida con esquema que el optimizador Catalyst convierte en un plan eficiente.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/dataframes-datos-estructurados.svg" alt="DataFrame distribuido con columnas tipadas" loading="lazy">
+                <figcaption>Un DataFrame es una tabla con columnas tipadas repartida en particiones.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>¿Qué es un DataFrame?</h2>
+                <p>Un <strong>DataFrame</strong> es una colección distribuida de filas organizadas en columnas con nombre y tipo. A diferencia de un RDD (opaco para el motor), el DataFrame tiene un <strong>esquema</strong> conocido, lo que permite optimizar las operaciones.</p>
+
+                <h2>El optimizador Catalyst</h2>
+                <p>Catalyst toma las operaciones del DataFrame y las convierte en un plan optimizado en varias fases:</p>
+                <ol>
+                    <li>Construye un <strong>árbol lógico</strong> a partir de las operaciones.</li>
+                    <li>Aplica <strong>optimizaciones de reglas</strong> (como empujar filtros).</li>
+                    <li>Genera varios <strong>planes físicos</strong> y elige el de menor coste.</li>
+                    <li>Genera el <strong>código</strong> (Tungsten) para ejecutarlo eficientemente.</li>
+                </ol>
+
+                <h2>Operaciones comunes</h2>
+                <pre><code>df = spark.read.parquet("ventas/")
+
+resultado = (
+    df.filter(df["pais"] == "ES")
+      .groupBy("producto")
+      .agg({"importe": "sum"})
+      .orderBy("sum(importe)", ascending=False)
+)
+
+resultado.show()</code></pre>
+                <p>Las operaciones son <strong>perezosas</strong>: se encadenan transformaciones y solo la acción (<code>show</code>, <code>count</code>, <code>write</code>) dispara el cálculo.</p>
+
+                <h2>Fuentes y formatos</h2>
+                <p>Spark lee y escribe datos estructurados en múltiples formatos: <strong>Parquet</strong> y <strong>ORC</strong> (columnares, los recomendados), CSV, JSON, Avro, JDBC, Delta Lake, etc. El formato columnar, junto con el esquema, permite el <em>predicate pushdown</em>: leer solo las columnas y filas necesarias.</p>
+
+                <h2>Dataset vs. DataFrame</h2>
+                <p>El <strong>Dataset</strong> es la versión fuertemente tipada disponible en Scala y Java. En Python, se trabaja con DataFrames sin tipado estático, aunque con los tipos de columna definidos en el esquema.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li>El DataFrame tiene <strong>esquema y tipos</strong>.</li>
+                        <li><strong>Catalyst</strong> optimiza el plan de ejecución.</li>
+                        <li>Las operaciones son <strong>perezosas</strong>.</li>
+                        <li>Parquet/ORC permiten <strong>predicate pushdown</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#spark</span>
+                    <span class="tag">#dataframes</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

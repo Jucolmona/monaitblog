@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Dos tablas unidas con JOIN y agregación GROUP BY">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">SQL — PARTE 2</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">JOIN · agrupación · subconsultas · funciones</text>
+
+  <!-- Tabla clientes -->
+  <rect x="90" y="110" width="180" height="150" rx="6" fill="#171d26" stroke="#58a6ff"/>
+  <text x="180" y="134" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#58a6ff">clientes</text>
+  <text x="106" y="160" font-family="'JetBrains Mono', monospace" font-size="12" fill="#3fb950">id</text>
+  <text x="106" y="184" font-family="'JetBrains Mono', monospace" font-size="12" fill="#e6edf3">nombre</text>
+  <text x="180" y="240" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#e6edf3">⋈ id = id_cli</text>
+
+  <!-- Tabla pedidos -->
+  <rect x="340" y="110" width="180" height="150" rx="6" fill="#171d26" stroke="#58a6ff"/>
+  <text x="430" y="134" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#58a6ff">pedidos</text>
+  <text x="356" y="160" font-family="'JetBrains Mono', monospace" font-size="12" fill="#3fb950">id_cli</text>
+  <text x="356" y="184" font-family="'JetBrains Mono', monospace" font-size="12" fill="#e6edf3">total</text>
+
+  <!-- Resultado -->
+  <rect x="570" y="110" width="150" height="150" rx="6" fill="#171d26" stroke="#3fb950"/>
+  <text x="645" y="134" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#3fb950">resultado</text>
+  <text x="586" y="160" font-family="'JetBrains Mono', monospace" font-size="12" fill="#e6edf3">ciudad</text>
+  <text x="586" y="184" font-family="'JetBrains Mono', monospace" font-size="12" fill="#e6edf3">SUM(total)</text>
+  <text x="586" y="208" font-family="'JetBrains Mono', monospace" font-size="12" fill="#e6edf3">COUNT(*)</text>
+
+  <line x1="520" y1="185" x2="570" y2="185" stroke="#3fb950" stroke-width="2" marker-end="url(#a2)"/>
+  <defs>
+    <marker id="a2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <text x="400" y="300" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">SELECT c.ciudad, SUM(p.total), COUNT(*)</text>
+  <text x="400" y="326" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">FROM clientes c JOIN pedidos p ON c.id = p.id_cli</text>
+  <text x="400" y="352" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">GROUP BY c.ciudad HAVING COUNT(*) &gt; 5;</text>
+  <text x="400" y="394" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">INNER / LEFT / RIGHT JOIN · GROUP BY · HAVING</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Arquitectura de clúster Spark con driver y ejecutores">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">INTRODUCCIÓN A SPARK</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">Driver · cluster manager · ejecutores</text>
+
+  <!-- Driver -->
+  <rect x="290" y="105" width="220" height="56" rx="8" fill="#171d26" stroke="#58a6ff" stroke-width="2"/>
+  <text x="400" y="130" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Driver</text>
+  <text x="400" y="150" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" fill="#7d8590">SparkContext · DAG</text>
+
+  <!-- Cluster manager -->
+  <rect x="290" y="200" width="220" height="50" rx="8" fill="#171d26" stroke="#ffbd2e"/>
+  <text x="400" y="230" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Cluster Manager</text>
+
+  <!-- Ejecutores -->
+  <g font-family="'JetBrains Mono', monospace" text-anchor="middle">
+    <rect x="80" y="300" width="160" height="60" rx="8" fill="#171d26" stroke="#3fb950"/>
+    <text x="160" y="326" font-size="14" fill="#e6edf3">Executor</text>
+    <text x="160" y="346" font-size="11" fill="#7d8590">tareas</text>
+
+    <rect x="320" y="300" width="160" height="60" rx="8" fill="#171d26" stroke="#3fb950"/>
+    <text x="400" y="326" font-size="14" fill="#e6edf3">Executor</text>
+    <text x="400" y="346" font-size="11" fill="#7d8590">tareas</text>
+
+    <rect x="560" y="300" width="160" height="60" rx="8" fill="#171d26" stroke="#3fb950"/>
+    <text x="640" y="326" font-size="14" fill="#e6edf3">Executor</text>
+    <text x="640" y="346" font-size="11" fill="#7d8590">tareas</text>
+  </g>
+
+  <g stroke="#30363d" stroke-width="1.5">
+    <line x1="400" y1="161" x2="400" y2="200"/>
+    <line x1="360" y1="250" x2="180" y2="300"/>
+    <line x1="400" y1="250" x2="400" y2="300"/>
+    <line x1="440" y1="250" x2="620" y2="300"/>
+  </g>
+
+  <text x="400" y="390" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">PySpark · Scala · Java · SQL · R</text>
+</svg>

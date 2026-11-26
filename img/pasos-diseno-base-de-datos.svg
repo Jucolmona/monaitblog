@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Fases del diseño de una base de datos">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">PASOS DEL DISEÑO DE UNA B. DE D.</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">De los requisitos al esquema físico</text>
+
+  <g font-family="'JetBrains Mono', monospace" text-anchor="middle">
+    <rect x="60" y="180" width="150" height="64" rx="10" fill="#171d26" stroke="#58a6ff"/>
+    <text x="135" y="206" font-size="13" fill="#e6edf3">Requisitos</text>
+    <text x="135" y="226" font-size="11" fill="#7d8590">análisis</text>
+
+    <rect x="250" y="180" width="150" height="64" rx="10" fill="#171d26" stroke="#58a6ff"/>
+    <text x="325" y="206" font-size="13" fill="#e6edf3">Diseño</text>
+    <text x="325" y="226" font-size="11" fill="#7d8590">conceptual</text>
+
+    <rect x="440" y="180" width="150" height="64" rx="10" fill="#171d26" stroke="#58a6ff"/>
+    <text x="515" y="206" font-size="13" fill="#e6edf3">Diseño</text>
+    <text x="515" y="226" font-size="11" fill="#7d8590">lógico</text>
+
+    <rect x="630" y="180" width="130" height="64" rx="10" fill="#171d26" stroke="#3fb950"/>
+    <text x="695" y="206" font-size="13" fill="#e6edf3">Diseño</text>
+    <text x="695" y="226" font-size="11" fill="#7d8590">físico</text>
+  </g>
+
+  <g stroke="#3fb950" stroke-width="2">
+    <line x1="210" y1="212" x2="250" y2="212"/>
+    <line x1="400" y1="212" x2="440" y2="212"/>
+    <line x1="590" y1="212" x2="630" y2="212"/>
+  </g>
+  <g fill="#3fb950">
+    <polygon points="250,212 240,206 240,218"/>
+    <polygon points="440,212 430,206 430,218"/>
+    <polygon points="630,212 620,206 620,218"/>
+  </g>
+
+  <text x="135" y="300" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">modelo E/R</text>
+  <text x="325" y="300" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">esquema relacional</text>
+  <text x="515" y="300" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">normalización</text>
+  <text x="695" y="300" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">índices y archivos</text>
+  <text x="400" y="360" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Independencia de datos: cada nivel oculta detalles al siguiente</text>
+</svg>

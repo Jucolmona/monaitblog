@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Disco magnético con pistas, sectores y cabezal de lectura">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">ALMACENAMIENTO EN DISCO</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">Pistas · sectores · bloques · páginas</text>
+
+  <!-- Disco -->
+  <circle cx="360" cy="240" r="130" fill="#0a0d12" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="360" cy="240" r="100" fill="none" stroke="#30363d"/>
+  <circle cx="360" cy="240" r="70" fill="none" stroke="#30363d"/>
+  <circle cx="360" cy="240" r="40" fill="none" stroke="#30363d"/>
+  <circle cx="360" cy="240" r="12" fill="#58a6ff"/>
+  <g stroke="#30363d">
+    <line x1="360" y1="240" x2="490" y2="240"/>
+    <line x1="360" y1="240" x2="360" y2="110"/>
+    <line x1="360" y1="240" x2="230" y2="240"/>
+    <line x1="360" y1="240" x2="360" y2="370"/>
+  </g>
+
+  <!-- Brazo y cabezal -->
+  <line x1="360" y1="240" x2="620" y2="180" stroke="#e6edf3" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="620" cy="180" r="10" fill="#3fb950"/>
+
+  <text x="620" y="240" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#3fb950">cabezal</text>
+  <text x="140" y="240" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">sector</text>
+
+  <text x="400" y="388" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Lectura secuencial rápida · acceso aleatorio lento (seek)</text>
+</svg>

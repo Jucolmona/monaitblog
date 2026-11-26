@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El modelo de datos relacional — Mona IT Blog</title>
+    <meta name="description" content="Introducción al modelo relacional: relaciones, tuplas, atributos, claves, integridad referencial y álgebra relacional.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-09-01">1 de septiembre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>7 min de lectura</span>
+                </div>
+                <h1>El modelo de datos relacional</h1>
+                <p class="article-lead">El modelo relacional, propuesto por E. F. Codd en 1970, organiza la información en tablas (relaciones) y la manipula mediante el álgebra relacional. Es la base teórica de casi todos los SGBD modernos.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/el-modelo-de-datos-relacional.svg" alt="Dos tablas relacionadas mediante una clave foránea" loading="lazy">
+                <figcaption>Relación entre <code>clientes</code> y <code>pedidos</code> mediante una clave foránea.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>Conceptos fundamentales</h2>
+                <p>En el modelo relacional, toda la información se representa como un conjunto de <strong>relaciones</strong>, que visualmente entendemos como tablas de dos dimensiones. Cada fila de la tabla es una <strong>tupla</strong> y cada columna es un <strong>atributo</strong>. El dominio define el conjunto de valores válidos para un atributo.</p>
+                <ul>
+                    <li><strong>Relación (tabla):</strong> conjunto de tuplas con la misma estructura.</li>
+                    <li><strong>Tupla (fila):</strong> una ocurrencia concreta de datos.</li>
+                    <li><strong>Atributo (columna):</strong> propiedad que describe a la entidad.</li>
+                    <li><strong>Grado y cardinalidad:</strong> número de atributos y número de tuplas, respectivamente.</li>
+                </ul>
+
+                <h2>Claves e integridad</h2>
+                <p>Para identificar de forma única cada tupla se usa una <strong>clave primaria (PK)</strong>. Una <strong>clave foránea (FK)</strong> referencia la clave primaria de otra tabla, estableciendo una relación entre ambas. El modelo impone dos reglas esenciales:</p>
+                <ul>
+                    <li><strong>Integridad de entidad:</strong> ninguna clave primaria puede ser nula.</li>
+                    <li><strong>Integridad referencial:</strong> toda clave foránea debe coincidir con una clave primaria existente.</li>
+                </ul>
+                <p>Estas reglas garantizan que la base de datos no contenga referencias "colgadas" ni duplicados de identidad.</p>
+
+                <h2>El álgebra relacional</h2>
+                <p>El álgebra relacional es un lenguaje formal de consulta basado en la teoría de conjuntos. Sus operaciones toman relaciones como entrada y producen una nueva relación como salida. Las principales son:</p>
+                <ul>
+                    <li><strong>Selección (σ):</strong> filtra filas según un predicado.</li>
+                    <li><strong>Proyección (π):</strong> elige un subconjunto de columnas.</li>
+                    <li><strong>Unión, intersección y diferencia:</strong> combinan relaciones compatibles.</li>
+                    <li><strong>Producto cartesiano y join (⋈):</strong> combinan tuplas de varias relaciones.</li>
+                    <li><strong>Renombrado (ρ):</strong> cambia el nombre de atributos o relaciones.</li>
+                </ul>
+                <p>SQL es, en la práctica, una implementación declarativa de estas ideas: el usuario dice <em>qué</em> quiere y el sistema decide <em>cómo</em> obtenerlo.</p>
+
+                <h2>¿Por qué sigue vigente?</h2>
+                <p>La simplicidad y solidez matemática del modelo relacional lo convirtieron en el estándar dominante. Sobre él se construyen los esquemas normalizados, las transacciones ACID y el lenguaje SQL que estudiaremos en las próximas entregas.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li>Todo se modela como <strong>tablas</strong> con filas y columnas.</li>
+                        <li>Las <strong>claves primarias</strong> identifican filas; las <strong>foráneas</strong> conectan tablas.</li>
+                        <li>La <strong>integridad referencial</strong> evita referencias inválidas.</li>
+                        <li>El <strong>álgebra relacional</strong> es el fundamento teórico de SQL.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#modelo-relacional</span>
+                    <span class="tag">#fundamentos</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

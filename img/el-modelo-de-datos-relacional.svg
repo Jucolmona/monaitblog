@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Dos tablas relacionadas mediante una clave foránea">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">MODELO RELACIONAL</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">Relación = tabla · tupla = fila · atributo = columna</text>
+
+  <!-- Tabla 1 -->
+  <g>
+    <rect x="70" y="110" width="280" height="40" rx="6" fill="#171d26" stroke="#58a6ff"/>
+    <text x="210" y="135" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="600" fill="#58a6ff">clientes</text>
+    <rect x="70" y="150" width="280" height="30" fill="#0a0d12" stroke="#30363d"/>
+    <text x="86" y="169" font-family="'JetBrains Mono', monospace" font-size="13" fill="#3fb950">id_cliente (PK)</text>
+    <rect x="70" y="180" width="280" height="30" fill="#0a0d12" stroke="#30363d"/>
+    <text x="86" y="199" font-family="'JetBrains Mono', monospace" font-size="13" fill="#e6edf3">nombre</text>
+    <rect x="70" y="210" width="280" height="30" fill="#0a0d12" stroke="#30363d"/>
+    <text x="86" y="229" font-family="'JetBrains Mono', monospace" font-size="13" fill="#e6edf3">ciudad</text>
+  </g>
+
+  <!-- Tabla 2 -->
+  <g>
+    <rect x="450" y="110" width="280" height="40" rx="6" fill="#171d26" stroke="#58a6ff"/>
+    <text x="590" y="135" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="600" fill="#58a6ff">pedidos</text>
+    <rect x="450" y="150" width="280" height="30" fill="#0a0d12" stroke="#30363d"/>
+    <text x="466" y="169" font-family="'JetBrains Mono', monospace" font-size="13" fill="#3fb950">id_pedido (PK)</text>
+    <rect x="450" y="180" width="280" height="30" fill="#0a0d12" stroke="#30363d"/>
+    <text x="466" y="199" font-family="'JetBrains Mono', monospace" font-size="13" fill="#e6edf3">fecha</text>
+    <rect x="450" y="210" width="280" height="30" fill="#0a0d12" stroke="#30363d"/>
+    <text x="466" y="229" font-family="'JetBrains Mono', monospace" font-size="13" fill="#58a6ff">id_cliente (FK)</text>
+  </g>
+
+  <!-- Conexión FK -->
+  <line x1="350" y1="168" x2="450" y2="228" stroke="#3fb950" stroke-width="2" marker-end="url(#arrow)"/>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+  <text x="420" y="185" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12" fill="#3fb950">FK</text>
+
+  <text x="400" y="300" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">1 cliente ── 1..N pedidos</text>
+  <text x="400" y="340" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Integridad referencial: la FK apunta a una PK válida</text>
+  <text x="400" y="380" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Basado en la teoría de conjuntos y el álgebra relacional</text>
+</svg>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dependencias funcionales — Mona IT Blog</title>
+    <meta name="description" content="Qué son las dependencias funcionales, los axiomas de Armstrong y su papel en la normalización de bases de datos.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-09-17">17 de septiembre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>Dependencias funcionales</h1>
+                <p class="article-lead">Las dependencias funcionales describen cómo unos atributos determinan a otros y son la herramienta formal que sustenta la normalización y el diseño de claves.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/dependencias-funcionales.svg" alt="Dependencia funcional de atributos determinantes a dependientes" loading="lazy">
+                <figcaption>Una dependencia funcional <code>X → Y</code> entre conjuntos de atributos.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>Definición</h2>
+                <p>Decimos que <strong>X determina funcionalmente a Y</strong>, y lo escribimos <code>X → Y</code>, si para cualquier par de tuplas que tengan el mismo valor en X, también tienen el mismo valor en Y. En otras palabras: conociendo X podemos saber Y de forma única.</p>
+                <p>Ejemplo clásico: en una tabla de empleados, <code>dni → nombre</code>, porque cada DNI corresponde a un único nombre. En cambio, <code>nombre → dni</code> no se cumple, porque puede haber dos personas con el mismo nombre.</p>
+
+                <h2>Determinante y dependiente</h2>
+                <p>En <code>X → Y</code>, al lado izquierdo se le llama <strong>determinante</strong> y al derecho <strong>dependiente</strong>. Si Y es un subconjunto de X, la dependencia es <strong>trivial</strong>. Las dependencias no triviales son las que aportan información real sobre el esquema.</p>
+
+                <h2>Los axiomas de Armstrong</h2>
+                <p>A partir de un conjunto de dependencias, podemos deducir otras mediante reglas de inferencia:</p>
+                <ul>
+                    <li><strong>Reflexividad:</strong> si Y ⊆ X, entonces X → Y.</li>
+                    <li><strong>Aumento:</strong> si X → Y, entonces XZ → YZ.</li>
+                    <li><strong>Transitividad:</strong> si X → Y e Y → Z, entonces X → Z.</li>
+                </ul>
+                <p>Estas reglas permiten calcular el <strong>cierre</strong> de un conjunto de dependencias y determinar, por ejemplo, cuáles son las claves candidatas.</p>
+
+                <h2>Papel en la normalización</h2>
+                <p>Las formas normales se definen a partir de las dependencias funcionales. La <strong>segunda forma normal (2FN)</strong> elimina dependencias parciales respecto a la clave, y la <strong>tercera (3FN)</strong> elimina dependencias transitivas. Sin este formalismo, el diseño quedaría a criterio de la intuición.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li><code>X → Y</code> significa que X <strong>determina</strong> a Y.</li>
+                        <li>Los <strong>axiomas de Armstrong</strong> permiten deducir dependencias.</li>
+                        <li>Las dependencias son la base de la <strong>normalización</strong>.</li>
+                        <li>Sirven para identificar <strong>claves candidatas</strong>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#normalización</span>
+                    <span class="tag">#dependencias</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

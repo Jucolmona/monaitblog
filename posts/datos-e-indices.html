@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los datos y los índices en la B. de D. — Mona IT Blog</title>
+    <meta name="description" content="Qué son los índices, cómo funcionan los árboles B+ y cómo aceleran las consultas reduciendo el acceso a disco.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-10-05">5 de octubre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>Los datos y los índices en la B. de D.</h1>
+                <p class="article-lead">Un índice es una estructura auxiliar que acelera las búsquedas evitando recorrer la tabla entera. Los árboles B+ son la opción más extendida en los SGBD relacionales.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/datos-e-indices.svg" alt="Árbol B con nodos y punteros a datos" loading="lazy">
+                <figcaption>Un índice tipo árbol B+: las hojas apuntan a las filas de la tabla.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>¿Por qué hacen falta índices?</h2>
+                <p>Sin índice, encontrar una fila por un valor no clave obliga a leer toda la tabla. Un índice es como el índice de un libro: una estructura ordenada que permite localizar la información en tiempo logarítmico en lugar de lineal.</p>
+
+                <h2>El árbol B+</h2>
+                <p>El <strong>árbol B+</strong> es una estructura balanceada y autoajustable diseñada para minimizar los accesos a disco. Sus características clave:</p>
+                <ul>
+                    <li>Todos los datos (claves) viven en las <strong>hojas</strong>, que además están enlazadas entre sí.</li>
+                    <li>Los nodos internos solo guardan claves de guía para navegar hacia abajo.</li>
+                    <li>Cada nodo ocupa una página completa, reduciendo el número de niveles.</li>
+                    <li>El enlace entre hojas facilita los recorridos por rango.</li>
+                </ul>
+
+                <h2>Tipos de índice</h2>
+                <ul>
+                    <li><strong>Primario / agrupado:</strong> determina el orden físico de la tabla (solo uno por tabla).</li>
+                    <li><strong>Secundario / no agrupado:</strong> estructura separada que apunta a las filas (varios por tabla).</li>
+                    <li><strong>Único:</strong> garantiza que no haya valores duplicados en la clave.</li>
+                    <li><strong>Compuesto:</strong> indexa varias columnas a la vez.</li>
+                </ul>
+
+                <h2>El coste de indexar</h2>
+                <p>Los índices no son gratis: ocupan espacio en disco y ralentizan las operaciones de escritura, porque cada <code>INSERT</code>, <code>UPDATE</code> o <code>DELETE</code> debe mantenerlos actualizados. La regla de oro es indexar las columnas que se usan en <code>WHERE</code> y <code>JOIN</code>, y no indexar en exceso.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li>Los índices pasan de búsqueda <strong>O(n) a O(log n)</strong>.</li>
+                        <li>El <strong>árbol B+</strong> es la estructura más común.</li>
+                        <li>Indexar <strong>acelera lecturas</strong> pero <strong>encarece escrituras</strong>.</li>
+                        <li>Indexa las columnas de <code>WHERE</code> y <code>JOIN</code>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#índices</span>
+                    <span class="tag">#b-tree</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

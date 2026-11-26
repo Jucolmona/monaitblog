@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creación de tablas y particiones con HIVE — Mona IT Blog</title>
+    <meta name="description" content="Cómo crear tablas y particiones en Apache Hive con HiveQL, y por qué las particiones aceleran las consultas sobre HDFS.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-10-22">22 de octubre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>Creación de tablas y particiones con HIVE</h1>
+                <p class="article-lead">Apache Hive traduce HiveQL a trabajos distribuidos sobre Hadoop. Crear tablas particionadas es la técnica fundamental para que las consultas lean solo los datos necesarios.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/creacion-tablas-particiones-hive.svg" alt="Tabla de Hive particionada en directorios por fecha y país" loading="lazy">
+                <figcaption>Cada valor de partición se convierte en un subdirectorio en HDFS.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>¿Qué es Hive?</h2>
+                <p>Hive es una infraestructura de <strong>data warehousing</strong> sobre Hadoop. Permite consultar grandes volúmenes con un lenguaje similar a SQL (<strong>HiveQL</strong>) que el motor traduce a trabajos MapReduce, Tez o Spark. El <strong>metastore</strong> guarda el esquema, las tablas y las particiones.</p>
+
+                <h2>Crear una tabla</h2>
+                <pre><code>CREATE TABLE ventas (
+    id_pedido  INT,
+    importe    DECIMAL(10,2),
+    producto   STRING
+)
+PARTITIONED BY (dt STRING, pais STRING)
+STORED AS ORC;</code></pre>
+                <p>La cláusula <code>STORED AS</code> define el formato de archivo (ORC, Parquet, texto). Las columnas de partición son <strong>virtuales</strong>: no forman parte de los datos, se derivan al cargar.</p>
+
+                <h2>¿Por qué particionar?</h2>
+                <p>Una partición es un subdirectorio físico en HDFS. Cuando una consulta filtra por la columna de partición, Hive hace <strong>partition pruning</strong> y solo lee los subdirectorios relevantes, evitando escanear todo el dataset. Esto puede reducir el tiempo de consulta en órdenes de magnitud.</p>
+
+                <h2>Cargar datos en particiones</h2>
+                <pre><code>INSERT OVERWRITE TABLE ventas PARTITION (dt='2026-10', pais='ES')
+SELECT id_pedido, importe, producto
+FROM pedidos_staging
+WHERE fecha = '2026-10' AND pais = 'ES';</code></pre>
+                <p>También se puede usar <code>LOAD DATA</code> para mover archivos directamente a la partición correspondiente.</p>
+
+                <h2>Tablas internas vs. externas</h2>
+                <ul>
+                    <li><strong>Internas (managed):</strong> Hive controla los datos y los borra al eliminar la tabla.</li>
+                    <li><strong>Externas:</strong> la tabla apunta a datos existentes en una ruta <code>LOCATION</code>; al borrar la tabla, los datos permanecen.</li>
+                </ul>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li><code>PARTITIONED BY</code> define las columnas de partición.</li>
+                        <li>Cada partición es un <strong>subdirectorio en HDFS</strong>.</li>
+                        <li>El <strong>partition pruning</strong> evita leer datos innecesarios.</li>
+                        <li>ORC/Parquet son formatos columnar eficientes.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#hive</span>
+                    <span class="tag">#particiones</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Árbol de expresión de una consulta y su transformación equivalente">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">OPTIMIZACIÓN ALGEBRAICA</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">Reescribir el árbol del álgebra relacional</text>
+
+  <!-- Árbol izquierdo -->
+  <g font-family="'JetBrains Mono', monospace" text-anchor="middle" font-size="13">
+    <rect x="120" y="130" width="130" height="40" rx="6" fill="#171d26" stroke="#58a6ff"/>
+    <text x="185" y="155">π</text>
+    <rect x="120" y="210" width="130" height="40" rx="6" fill="#171d26" stroke="#58a6ff"/>
+    <text x="185" y="235">σ</text>
+    <rect x="120" y="290" width="130" height="40" rx="6" fill="#171d26" stroke="#3fb950"/>
+    <text x="185" y="315">⋈</text>
+    <line x1="185" y1="170" x2="185" y2="210" stroke="#30363d"/>
+    <line x1="185" y1="250" x2="185" y2="290" stroke="#30363d"/>
+  </g>
+
+  <!-- Flecha -->
+  <text x="360" y="235" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="30" fill="#3fb950">⇒</text>
+
+  <!-- Árbol derecho -->
+  <g font-family="'JetBrains Mono', monospace" text-anchor="middle" font-size="13">
+    <rect x="540" y="130" width="130" height="40" rx="6" fill="#171d26" stroke="#58a6ff"/>
+    <text x="605" y="155">π</text>
+    <rect x="540" y="210" width="130" height="40" rx="6" fill="#171d26" stroke="#3fb950"/>
+    <text x="605" y="235">⋈</text>
+    <rect x="470" y="290" width="110" height="40" rx="6" fill="#171d26" stroke="#58a6ff"/>
+    <text x="525" y="315">σ</text>
+    <rect x="610" y="290" width="110" height="40" rx="6" fill="#171d26" stroke="#3fb950"/>
+    <text x="665" y="315">R</text>
+    <line x1="605" y1="170" x2="605" y2="210" stroke="#30363d"/>
+    <line x1="575" y1="250" x2="525" y2="290" stroke="#30363d"/>
+    <line x1="635" y1="250" x2="665" y2="290" stroke="#30363d"/>
+  </g>
+
+  <text x="400" y="382" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Bajar la selección (σ) antes del join reduce las filas intermedias</text>
+</svg>

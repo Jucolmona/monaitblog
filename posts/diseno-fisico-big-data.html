@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El diseño físico y el Big Data — Mona IT Blog</title>
+    <meta name="description" content="Cómo el diseño físico cambia con el Big Data: particionado, replicación, localidad de datos y escalado horizontal.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-10-19">19 de octubre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>El diseño físico y el Big Data</h1>
+                <p class="article-lead">Con volúmenes que no caben en una sola máquina, el diseño físico deja de ser "cómo guardo mis tablas" y pasa a ser "cómo reparto y replico los datos en un clúster".</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/diseno-fisico-big-data.svg" alt="Clúster distribuido de nodos para Big Data" loading="lazy">
+                <figcaption>Un clúster reparte los datos en nodos y los replica para tolerar fallos.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>Del escalado vertical al horizontal</h2>
+                <p>El <strong>escalado vertical</strong> (una máquina más potente) tiene un límite físico y económico. El <strong>escalado horizontal</strong> añade más nodos baratos y reparte la carga. Big Data apuesta por este último: un clúster de decenas o cientos de nodos.</p>
+
+                <h2>Particionado de datos</h2>
+                <p>Los datos se dividen en <strong>particiones</strong> distribuidas entre nodos. Dos estrategias comunes:</p>
+                <ul>
+                    <li><strong>Por rango:</strong> cada nodo guarda un intervalo de la clave.</li>
+                    <li><strong>Por hash:</strong> una función hash reparte las claves uniformemente.</li>
+                </ul>
+                <p>Un buen particionado evita el <em>data skew</em> (nodos desequilibrados) y acelera las consultas que solo tocan unas pocas particiones.</p>
+
+                <h2>Replicación</h2>
+                <p>Cada partición se <strong>replica</strong> en varios nodos. Así, si un nodo falla, otra réplica sigue disponible. La replicación aporta tolerancia a fallos y también permite paralelizar lecturas.</p>
+
+                <h2>Localidad de datos</h2>
+                <p>En entornos distribuidos, mover datos por la red es caro. El principio de <strong>localidad de datos</strong> dice: <em>mueve el cómputo, no los datos</em>. Los motores como Hadoop o Spark intentan ejecutar cada tarea en el nodo donde ya residen los datos.</p>
+
+                <h2>Consistencia y disponibilidad</h2>
+                <p>El <strong>teorema CAP</strong> recuerda que en un sistema distribuido no se pueden garantizar a la vez consistencia, disponibilidad y tolerancia a particiones. Sistemas como HBase o Cassandra eligen entre disponibilidad y consistencia, frente al modelo ACID de los relacionales tradicionales.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li><strong>Escalar horizontal</strong> = añadir nodos.</li>
+                        <li><strong>Particionado</strong> reparte datos; <strong>replicación</strong> los duplica.</li>
+                        <li>La <strong>localidad de datos</strong> evita mover datos por la red.</li>
+                        <li>El <strong>teorema CAP</strong> limita consistencia/disponibilidad.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#big-data</span>
+                    <span class="tag">#distribuido</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

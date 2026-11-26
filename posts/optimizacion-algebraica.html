@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimización algebraica de una consulta de usuario — Mona IT Blog</title>
+    <meta name="description" content="Cómo reescribir el árbol del álgebra relacional para reducir el trabajo: empujar selecciones y proyecciones antes de los joins.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html"><span class="logo-mark">&gt;_</span> mona<span class="logo-accent">it</span></a>
+        <nav class="main-nav" aria-label="Menú principal">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../index.html#publicaciones">Publicaciones</a></li>
+                <li><a href="../index.html#categorias">Categorías</a></li>
+                <li><a href="../index.html#acerca">Acerca</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <div class="content-grid">
+        <article class="post-article">
+            <header class="article-header">
+                <div class="meta">
+                    <span class="cat">Bases de datos</span>
+                    <span class="dot">·</span>
+                    <time datetime="2026-10-08">8 de octubre de 2026</time>
+                    <span class="dot">·</span>
+                    <span>6 min de lectura</span>
+                </div>
+                <h1>Optimización algebraica de una consulta de usuario</h1>
+                <p class="article-lead">Antes de estimar costes, el optimizador reescribe la consulta aplicando reglas de equivalencia del álgebra relacional que reducen el volumen de datos intermedio.</p>
+            </header>
+
+            <figure class="article-figure">
+                <img src="../img/optimizacion-algebraica.svg" alt="Árbol de expresión de una consulta y su transformación equivalente" loading="lazy">
+                <figcaption>Bajar la selección antes del join reduce las filas que se combinan.</figcaption>
+            </figure>
+
+            <div class="article-body">
+                <h2>El plan como árbol</h2>
+                <p>Una consulta SQL se traduce a un <strong>árbol de operadores del álgebra relacional</strong> (selección σ, proyección π, join ⋈, etc.). Cada operador consume datos de sus hijos y produce un resultado. El optimizador puede reordenar este árbol sin cambiar el resultado final.</p>
+
+                <h2>Reglas de equivalencia</h2>
+                <p>Las reglas clásicas permiten transformar el árbol en otro equivalente pero más barato:</p>
+                <ul>
+                    <li><strong>Empujar selecciones:</strong> aplicar σ lo antes posible, idealmente justo después de leer cada tabla.</li>
+                    <li><strong>Empujar proyecciones:</strong> eliminar columnas no necesarias cuanto antes.</li>
+                    <li><strong>Conmutar joins:</strong> cambiar el orden de los joins para combinar primero las tablas más pequeñas o más filtradas.</li>
+                    <li><strong>Combinar selecciones:</strong> σ(σ(R)) → σ(R) con la conjunción de predicados.</li>
+                </ul>
+
+                <h2>Ejemplo</h2>
+                <p>Partiendo de una expresión como π(σ(R ⋈ S)), una optimización típica es:</p>
+                <pre><code>π( σ_p ( R ⋈ S ) )
+      ↓  (empujar la selección a R)
+π( ( σ_p(R) ) ⋈ S )</code></pre>
+                <p>Si el predicado <code>p</code> solo afecta a la tabla <code>R</code>, filtrar primero reduce drásticamente el número de filas que entran al join.</p>
+
+                <h2>Por qué importa</h2>
+                <p>El <strong>join es la operación más cara</strong>. Reducir el tamaño de sus entradas tiene un efecto multiplicador en el coste total. La optimización algebraica es independiente del SGBD y no depende de estadísticas: solo de reglas lógicas.</p>
+
+                <div class="callout">
+                    <h4>Para recordar</h4>
+                    <ul>
+                        <li>El plan se modela como <strong>árbol de operadores</strong>.</li>
+                        <li><strong>Empujar σ y π</strong> reduce datos intermedios.</li>
+                        <li>Reordenar <strong>joins</strong> cambia el coste drásticamente.</li>
+                        <li>Se basa en <strong>reglas lógicas</strong>, no en estadísticas.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <footer class="article-footer">
+                <div class="article-tags">
+                    <span class="tag">#bases-de-datos</span>
+                    <span class="tag">#optimización</span>
+                    <span class="tag">#álgebra-relacional</span>
+                </div>
+                <a class="back-link" href="../index.html">← Volver al inicio</a>
+            </footer>
+        </article>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Categorías</h4>
+                <ul>
+                    <li><a href="../index.html#publicaciones">Arquitectura</a></li>
+                    <li><a href="../index.html#publicaciones">Bases de datos</a></li>
+                    <li><a href="../index.html#publicaciones">Seguridad</a></li>
+                    <li><a href="../index.html#publicaciones">Gestión TI</a></li>
+                    <li><a href="../index.html#publicaciones">Herramientas</a></li>
+                </ul>
+            </div>
+            <div class="widget">
+                <h4>Acerca</h4>
+                <p>Blog dedicado a compartir conocimientos y buenas prácticas sobre sistemas de información.</p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>© 2026 Mona IT Blog · hecho con <span class="heart">♥</span> y café</p>
+        <nav class="footer-nav" aria-label="Menú del pie de página">
+            <ul>
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="#">Política de privacidad</a></li>
+                <li><a href="#">Aviso legal</a></li>
+                <li><a href="#">RSS</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+</body>
+</html>

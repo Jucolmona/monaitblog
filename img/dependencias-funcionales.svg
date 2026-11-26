@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Dependencia funcional de atributos determinantes a determinados">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">DEPENDENCIAS FUNCIONALES</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">X → Y: X determina funcionalmente a Y</text>
+
+  <rect x="120" y="160" width="180" height="90" rx="10" fill="#171d26" stroke="#58a6ff"/>
+  <text x="210" y="200" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="15" fill="#e6edf3">Determinante</text>
+  <text x="210" y="226" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#58a6ff">X</text>
+
+  <rect x="500" y="160" width="180" height="90" rx="10" fill="#171d26" stroke="#3fb950"/>
+  <text x="590" y="200" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="15" fill="#e6edf3">Dependiente</text>
+  <text x="590" y="226" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#3fb950">Y</text>
+
+  <line x1="300" y1="205" x2="500" y2="205" stroke="#e6edf3" stroke-width="2.5" marker-end="url(#df)"/>
+  <defs>
+    <marker id="df" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 z" fill="#e6edf3"/>
+    </marker>
+  </defs>
+  <text x="400" y="190" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="16" fill="#e6edf3">X → Y</text>
+
+  <text x="400" y="310" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Ejemplo: cod_postal → ciudad</text>
+  <text x="400" y="336" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#7d8590">Si dos filas comparten X, comparten también Y</text>
+  <text x="400" y="372" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#7d8590">Base de las claves y de la normalización</text>
+</svg>

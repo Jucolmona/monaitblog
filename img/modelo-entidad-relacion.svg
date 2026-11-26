@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Diagrama entidad relación con entidades, relación y cardinalidades">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">MODELO ENTIDAD / RELACIÓN</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">Entidades · relaciones · atributos · cardinalidades</text>
+
+  <!-- Entidad 1 -->
+  <rect x="90" y="160" width="160" height="70" rx="6" fill="#171d26" stroke="#58a6ff" stroke-width="2"/>
+  <text x="170" y="200" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="16" fill="#e6edf3">EMPLEADO</text>
+
+  <!-- Entidad 2 -->
+  <rect x="550" y="160" width="160" height="70" rx="6" fill="#171d26" stroke="#58a6ff" stroke-width="2"/>
+  <text x="630" y="200" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="16" fill="#e6edf3">DEPARTAMENTO</text>
+
+  <!-- Relación -->
+  <polygon points="400,155 460,195 400,235 340,195" fill="#171d26" stroke="#3fb950" stroke-width="2"/>
+  <text x="400" y="200" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#3fb950">trabaja_en</text>
+
+  <line x1="250" y1="195" x2="340" y2="195" stroke="#e6edf3" stroke-width="2"/>
+  <line x1="460" y1="195" x2="550" y2="195" stroke="#e6edf3" stroke-width="2"/>
+
+  <text x="290" y="180" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">N</text>
+  <text x="510" y="180" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">1</text>
+
+  <!-- Atributos -->
+  <g font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">
+    <ellipse cx="130" cy="300" rx="52" ry="20" fill="none" stroke="#30363d"/>
+    <text x="130" y="305" text-anchor="middle">dni</text>
+    <ellipse cx="240" cy="300" rx="52" ry="20" fill="none" stroke="#30363d"/>
+    <text x="240" y="305" text-anchor="middle">nombre</text>
+    <ellipse cx="590" cy="300" rx="62" ry="20" fill="none" stroke="#30363d"/>
+    <text x="590" y="305" text-anchor="middle">cod_dept</text>
+  </g>
+  <line x1="150" y1="230" x2="140" y2="280" stroke="#30363d"/>
+  <line x1="205" y1="230" x2="235" y2="280" stroke="#30363d"/>
+  <line x1="620" y1="230" x2="600" y2="280" stroke="#30363d"/>
+
+  <text x="400" y="372" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Cardinalidad N:1 — un departamento, muchos empleados</text>
+</svg>

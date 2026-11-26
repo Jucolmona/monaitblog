@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Flujo Map, Shuffle y Reduce">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">SPARK: EXTENSIÓN DE MAP/REDUCE</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">map → shuffle → reduce, pero en memoria</text>
+
+  <g font-family="'JetBrains Mono', monospace" text-anchor="middle">
+    <rect x="70" y="150" width="150" height="70" rx="8" fill="#171d26" stroke="#58a6ff"/>
+    <text x="145" y="180" font-size="14" fill="#e6edf3">MAP</text>
+    <text x="145" y="202" font-size="11" fill="#7d8590">(k, v) → [(k', v')]</text>
+
+    <rect x="325" y="150" width="150" height="70" rx="8" fill="#171d26" stroke="#ffbd2e"/>
+    <text x="400" y="180" font-size="14" fill="#e6edf3">SHUFFLE</text>
+    <text x="400" y="202" font-size="11" fill="#7d8590">agrupar por clave</text>
+
+    <rect x="580" y="150" width="150" height="70" rx="8" fill="#171d26" stroke="#3fb950"/>
+    <text x="655" y="180" font-size="14" fill="#e6edf3">REDUCE</text>
+    <text x="655" y="202" font-size="11" fill="#7d8590">agregar valores</text>
+  </g>
+
+  <g stroke="#30363d" stroke-width="2">
+    <line x1="220" y1="185" x2="325" y2="185"/>
+    <line x1="475" y1="185" x2="580" y2="185"/>
+  </g>
+  <g fill="#58a6ff">
+    <polygon points="325,185 315,179 315,191"/>
+    <polygon points="580,185 570,179 570,191"/>
+  </g>
+
+  <text x="400" y="280" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Spark generaliza el modelo con DAGs y RDDs</text>
+  <text x="400" y="306" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#7d8590">transformaciones (lazy) → acciones (disparan el cálculo)</text>
+  <text x="400" y="346" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#7d8590">Persistencia en memoria → evita re-leer de disco</text>
+</svg>

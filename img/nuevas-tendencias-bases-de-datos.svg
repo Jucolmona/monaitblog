@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Tendencias de bases de datos con flechas ascendentes">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">NUEVAS TENDENCIAS DE LAS B. DE D.</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">Nube · IA · datos no estructurados</text>
+
+  <!-- Flecha ascendente -->
+  <polyline points="90,320 240,200 360,240 500,140 710,90" fill="none" stroke="#3fb950" stroke-width="3"/>
+  <polygon points="710,90 700,84 700,98" fill="#3fb950"/>
+
+  <!-- Chips -->
+  <g font-family="'JetBrains Mono', monospace" text-anchor="middle" font-size="13">
+    <rect x="60" y="120" width="170" height="40" rx="20" fill="#171d26" stroke="#58a6ff"/>
+    <text x="145" y="145" fill="#e6edf3">vectoriales</text>
+    <rect x="120" y="200" width="170" height="40" rx="20" fill="#171d26" stroke="#58a6ff"/>
+    <text x="205" y="225" fill="#e6edf3">serverless</text>
+    <rect x="300" y="235" width="150" height="40" rx="20" fill="#171d26" stroke="#3fb950"/>
+    <text x="375" y="260" fill="#e6edf3">HTAP</text>
+    <rect x="420" y="120" width="160" height="40" rx="20" fill="#171d26" stroke="#3fb950"/>
+    <text x="500" y="145" fill="#e6edf3">lakehouse</text>
+    <rect x="540" y="180" width="160" height="40" rx="20" fill="#171d26" stroke="#58a6ff"/>
+    <text x="620" y="205" fill="#e6edf3">AI-native</text>
+  </g>
+
+  <text x="400" y="360" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Separación cómputo/almacenamiento · multimodelo · agentes</text>
+  <text x="400" y="386" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">La base de datos como plataforma de datos e IA</text>
+</svg>

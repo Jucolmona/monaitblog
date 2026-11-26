@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-label="Triángulo de advertencia sobre anomalías en el diseño">
+  <rect width="800" height="420" fill="#11161d"/>
+  <text x="400" y="46" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" fill="#e6edf3">PROBLEMAS EN EL DISEÑO</text>
+  <text x="400" y="72" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="13" fill="#7d8590">Anomalías y redundancia de datos</text>
+
+  <!-- Triángulo -->
+  <polygon points="400,110 300,290 500,290" fill="#171d26" stroke="#ffbd2e" stroke-width="2.5"/>
+  <text x="400" y="180" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="40" fill="#ffbd2e">!</text>
+  <text x="400" y="265" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="15" fill="#e6edf3">Redundancia</text>
+
+  <g font-family="'JetBrains Mono', monospace" text-anchor="middle">
+    <rect x="60" y="300" width="200" height="46" rx="8" fill="#171d26" stroke="#58a6ff"/>
+    <text x="160" y="328" font-size="13" fill="#e6edf3">Inserción</text>
+
+    <rect x="300" y="300" width="200" height="46" rx="8" fill="#171d26" stroke="#58a6ff"/>
+    <text x="400" y="328" font-size="13" fill="#e6edf3">Borrado</text>
+
+    <rect x="540" y="300" width="200" height="46" rx="8" fill="#171d26" stroke="#58a6ff"/>
+    <text x="640" y="328" font-size="13" fill="#e6edf3">Modificación</text>
+  </g>
+
+  <text x="400" y="380" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="14" fill="#e6edf3">Solución: descomponer en formas normales</text>
+</svg>
